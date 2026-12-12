@@ -8,45 +8,193 @@
 <meta property="og:title" content="SENSUS">
 <meta property="og:description" content="Electronic music from Philadelphia.">
 <meta property="og:url" content="https://sensustrax.com">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://sensustrax.com/chris-uncovers.jpg">
+<meta name="theme-color" content="#F1E8D6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='8' fill='%232442B5'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23E4402A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..900&display=swap" rel="stylesheet">
 <style>
+  /* Sensus sticker board: inks from the Krea "Sensus Core" moodboard, same set as the Chris Uncovers cover */
+  :root {
+    --paper: #F1E8D6;
+    --cobalt: #2442B5;
+    --red: #E4402A;
+    --yellow: #FFD91A;
+    --navy: #101B4E;
+    --ink: #151313;
+    --lift: 9px;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --fg: #111; --bg: #fff; --rule: #ddd; --dim: #888; }
-  @media (prefers-color-scheme: dark) {
-    :root { --fg: #eee; --bg: #000; --rule: #2a2a2a; --dim: #777; }
-  }
-  html { background: var(--bg); color: var(--fg); }
+  html { background: var(--paper); color: var(--navy); }
   body {
-    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    max-width: 30rem;
-    margin: 0 auto;
-    padding: 18vh 1.5rem 3rem;
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-stretch: 125%;
+    font-weight: 900;
+    text-transform: uppercase;
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding: clamp(2rem, 7vh, 5rem) clamp(1rem, 4vw, 3rem) 3rem;
+    overflow-x: hidden;
   }
-  h1 { font-size: 1rem; font-weight: 700; letter-spacing: 0.2em; }
-  .sub { color: var(--dim); margin-top: 0.25rem; }
-  ul { list-style: none; margin-top: 3rem; border-top: 1px solid var(--rule); }
-  li { border-bottom: 1px solid var(--rule); }
   a { color: inherit; text-decoration: none; }
-  ul a { display: flex; justify-content: space-between; padding: 1rem 0; }
-  ul a span { color: var(--dim); }
-  ul a:hover span, ul a:focus-visible span { color: var(--fg); }
-  a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+  /* a sticker: flat fill, an inner rule, a hard offset shadow, a slight tilt */
+  .s {
+    --bg: var(--cobalt); --fg: var(--paper); --r: 0deg;
+    display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+    background: var(--bg); color: var(--fg);
+    border: 4px solid var(--edge, var(--bg));
+    box-shadow:
+      inset 0 0 0 9px var(--bg),
+      inset 0 0 0 13px var(--fg),
+      var(--lift) var(--lift) 0 var(--navy);
+    transform: rotate(var(--r));
+    transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s ease;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  a.s:hover, a.s:focus-visible {
+    transform: rotate(calc(var(--r) * -0.6)) translate(-3px, -3px) scale(1.04);
+    box-shadow:
+      inset 0 0 0 9px var(--bg),
+      inset 0 0 0 13px var(--fg),
+      calc(var(--lift) + 6px) calc(var(--lift) + 6px) 0 var(--navy);
+  }
+  a.s:active { transform: rotate(var(--r)) translate(4px, 4px); box-shadow: inset 0 0 0 9px var(--bg), inset 0 0 0 13px var(--fg), 3px 3px 0 var(--navy); }
+  a:focus-visible { outline: 4px dashed var(--red); outline-offset: 10px; }
+
+  .pill { border-radius: 999px; padding: .9em 1.5em; }
+  .oval { border-radius: 50%; padding: 1.3em 2em; }
+  .rect { border-radius: 14px; padding: 1em 1.4em; }
+
+  .cobalt { --bg: var(--cobalt); --fg: var(--paper); }
+  .red    { --bg: var(--red);    --fg: var(--paper); }
+  .yellow { --bg: var(--yellow); --fg: var(--cobalt); }
+  .cream  { --bg: var(--paper);  --fg: var(--cobalt); --edge: var(--cobalt); }
+
+  .board {
+    max-width: 62rem; margin: 0 auto;
+    display: grid; gap: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  /* header: the name as the big sticker, the city as a small badge stuck on its corner */
+  header { position: relative; justify-self: center; margin-top: 1rem; }
+  h1.s {
+    font-size: clamp(2.6rem, 11vw, 7.5rem);
+    letter-spacing: -.01em;
+    --r: -3deg; --lift: 12px;
+    padding: .32em .62em .34em;
+    box-shadow: inset 0 0 0 12px var(--bg), inset 0 0 0 17px var(--fg), var(--lift) var(--lift) 0 var(--navy);
+  }
+  .s.city {
+    position: absolute; right: -1.2rem; bottom: -1.6rem;
+    font-size: clamp(.7rem, 1.6vw, .95rem);
+    --r: 9deg; --lift: 5px;
+    padding: .8em 1.1em;
+    box-shadow: inset 0 0 0 5px var(--bg), inset 0 0 0 8px var(--fg), var(--lift) var(--lift) 0 var(--navy);
+  }
+
+  /* the playlist: one button, the cover itself with a yellow tag stuck on its corner */
+  .feature { display: flex; justify-content: center; margin-top: clamp(1.2rem, 3vw, 2rem); }
+  .playlist { position: relative; display: inline-block; --r: 3deg; }
+  .cover {
+    display: block; width: min(24rem, 78vw); aspect-ratio: 1;
+    transform: rotate(var(--r));
+    box-shadow: 12px 12px 0 var(--navy);
+    border: 6px solid #fff;
+    transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s ease;
+  }
+  .cover img { display: block; width: 100%; height: 100%; }
+  .playlist:hover .cover, .playlist:focus-visible .cover { transform: rotate(-1deg) translate(-3px, -3px) scale(1.03); box-shadow: 18px 18px 0 var(--navy); }
+  .s.new {
+    position: absolute; left: -1.8rem; bottom: -1.5rem;
+    --r: -8deg; --lift: 6px; font-size: clamp(.8rem, 2vw, 1.05rem);
+    padding: .85em 1.2em;
+    box-shadow: inset 0 0 0 5px var(--bg), inset 0 0 0 8px var(--fg), var(--lift) var(--lift) 0 var(--navy);
+  }
+  .playlist:hover .new, .playlist:focus-visible .new { transform: rotate(-4deg) translate(-4px, -4px) scale(1.06); }
+
+  /* SoundCloud: a cloud-shaped sticker (SVG so it keeps the inner rule and the hard shadow) */
+  .cloud {
+    position: relative; display: inline-block; width: 12.5em; color: var(--paper);
+    transform: rotate(var(--r));
+    transition: transform .18s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .cloud svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .cloud .body { fill: var(--red); }
+  .cloud .sh { fill: var(--navy); transform: translate(8px, 8px); transition: transform .18s ease; }
+  .cloud .rule { stroke: var(--paper); stroke-width: 26; }
+  .cloud .gap { stroke: var(--red); stroke-width: 18; }
+  .cloud > span { position: absolute; left: 0; right: 0; top: 59%; transform: translateY(-50%); text-align: center; line-height: 1; }
+  .cloud:hover, .cloud:focus-visible { transform: rotate(calc(var(--r) * -0.6)) translate(-3px, -3px) scale(1.04); }
+  .cloud:hover .sh, .cloud:focus-visible .sh { transform: translate(13px, 13px); }
+
+  /* the links, scattered */
+  nav ul {
+    list-style: none;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: clamp(1.4rem, 3.5vw, 2.4rem) clamp(1.2rem, 3vw, 2.2rem);
+    font-size: clamp(.95rem, 2.4vw, 1.3rem);
+    padding: 1rem 0;
+  }
+  nav li:nth-child(2) { margin-top: 1.5rem; }
+  nav li:nth-child(4) { margin-top: -1rem; }
+  .arrow { font-weight: 700; font-stretch: 100%; }
+
+  footer {
+    text-align: center; font-size: .72rem; letter-spacing: .14em; color: var(--cobalt);
+    font-stretch: 112%; font-weight: 600; margin-top: 1rem;
+  }
+
+  @media (max-width: 34rem) {
+    .s.city { right: -.2rem; bottom: -1.9rem; }
+    header { margin-bottom: 1.2rem; }
+    h1.s { box-shadow: inset 0 0 0 8px var(--bg), inset 0 0 0 12px var(--fg), 8px 8px 0 var(--navy); }
+    .cover { width: min(19rem, 72vw); }
+    .s.new { left: -.5rem; bottom: -1.7rem; }
+    .feature { margin-bottom: 1.6rem; }
+    nav li:nth-child(n) { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .s, .cover, .cloud, .cloud .sh { transition: none; }
+    a.s:hover, a.s:focus-visible, .cloud:hover, .cloud:focus-visible, .playlist:hover .cover, .playlist:hover .new { transform: rotate(var(--r)); }
+  }
 </style>
 </head>
 <body>
-  <h1>SENSUS</h1>
-  <p class="sub">Philadelphia</p>
+  <main class="board">
+    <header>
+      <h1 class="s cobalt pill">Sensus</h1>
+      <span class="s red pill city">Philadelphia</span>
+    </header>
 
-  <ul>
-    <!-- Once the Spotify playlist exists, paste its link and remove the comment marks:
-    <li><a href="PASTE-PLAYLIST-LINK">Playlist: Chris Uncovers New Tracks <span>↗</span></a></li>
-    -->
-    <li><a href="https://sensus-trax.bandcamp.com/">Bandcamp <span>↗</span></a></li>
-    <li><a href="https://open.spotify.com/artist/2HeHiQ4Tq89vUADLkep8o9">Spotify <span>↗</span></a></li>
-    <li><a href="https://music.apple.com/us/artist/sensus/1886438488">Apple Music <span>↗</span></a></li>
-    <li><a href="https://soundcloud.com/sensus-ur-boi">SoundCloud <span>↗</span></a></li>
-    <li><a href="https://instagram.com/sensus">Instagram <span>↗</span></a></li>
-  </ul>
+    <section class="feature" aria-label="Playlist">
+      <a class="playlist" href="https://open.spotify.com/playlist/6N0sZlNB0IPjUwRW7vfGUc" aria-label="Chris Uncovers New Tracks: new playlist on Spotify">
+        <span class="cover"><img src="chris-uncovers.jpg" width="720" height="720" alt=""></span>
+        <span class="s yellow pill new">New playlist <span class="arrow">↗</span></span>
+      </a>
+    </section>
+
+    <nav aria-label="Listen and follow">
+      <ul>
+        <li><a class="s cobalt pill" style="--r:-4deg" href="https://sensus-trax.bandcamp.com/">Bandcamp <span class="arrow">↗</span></a></li>
+        <li><a class="s cream oval" style="--r:5deg" href="https://open.spotify.com/artist/2HeHiQ4Tq89vUADLkep8o9">Spotify <span class="arrow">↗</span></a></li>
+        <li><a class="s yellow rect" style="--r:-2deg" href="https://music.apple.com/us/artist/sensus/1886438488">Apple Music <span class="arrow">↗</span></a></li>
+        <li><a class="cloud" style="--r:6deg" href="https://soundcloud.com/sensus-ur-boi">
+          <svg viewBox="14 18 216 120" aria-hidden="true">
+            <defs><path id="cloud" d="M52.0,122.0 A30,30 0 1 1 56.0,62.3 A36,36 0 0 1 107.8,31.6 A42,42 0 0 1 183.6,62.0 A30,30 0 1 1 184.0,122.0 Z"/><clipPath id="cloud-in"><use href="#cloud"/></clipPath></defs>
+            <use class="sh" href="#cloud"/>
+            <use class="body" href="#cloud"/>
+            <g clip-path="url(#cloud-in)" fill="none"><use href="#cloud" class="rule"/><use href="#cloud" class="gap"/></g>
+          </svg>
+          <span>Sound<br>Cloud <span class="arrow">↗</span></span>
+        </a></li>
+        <li><a class="s cobalt rect" style="--r:3deg" href="https://instagram.com/sensus">Instagram <span class="arrow">↗</span></a></li>
+      </ul>
+    </nav>
+
+    <footer>Electronic music from Philadelphia</footer>
+  </main>
 </body>
 </html>
